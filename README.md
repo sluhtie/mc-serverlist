@@ -1,35 +1,111 @@
-# MCServerlist
+<a href="https://www.mc-serverlist.net">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.png">
+    <img alt="MCServerlist: find your next Minecraft server" src=".github/assets/banner-dark.png" width="100%">
+  </picture>
+</a>
 
-A source-available **Minecraft server list** built with Next.js. Server owners list their servers,
-players find them, check live status and vote for their favourites. Votes can be delivered to the
-game server via Votifier/NuVotifier for in-game rewards.
+<p align="center">
+  <a href="https://github.com/sluhtie/mc-serverlist/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/sluhtie/mc-serverlist/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white"></a>
+  <a href="https://www.mc-serverlist.net"><img alt="Website" src="https://img.shields.io/badge/live-mc--serverlist.net-22c55e?style=flat-square&logo=googlechrome&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License: PolyForm Strict 1.0.0" src="https://img.shields.io/badge/license-PolyForm%20Strict%201.0.0-f59e0b?style=flat-square"></a>
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-Drizzle-4169e1?style=flat-square&logo=postgresql&logoColor=white">
+  <a href="CONTRIBUTING.md"><img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-16a34a?style=flat-square"></a>
+</p>
 
-> The website UI is in German (default) and English (`/en`). Code and documentation are in English.
+<p align="center">
+  <a href="https://www.mc-serverlist.net"><b>Website</b></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#quick-start-docker">Quick start</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="docs/deployment.md">Deployment</a> ·
+  <a href="#api">API</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+**MCServerlist** is a source-available **Minecraft server list** built with Next.js. Server owners
+list their servers, players find them, check the live status and vote for their favourites. Votes
+can be delivered to the game server via Votifier/NuVotifier for in-game rewards.
+
+> [!NOTE]
+> The website UI is in German (default) and English (`/en`), with a light and a dark theme.
+> Code and documentation are in English.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td colspan="2">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-home-dark.png">
+        <img alt="Homepage with search, live stats and featured servers" src=".github/assets/screenshot-home-light.png">
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-ranking-dark.png">
+        <img alt="Monthly vote ranking with filters" src=".github/assets/screenshot-ranking-light.png">
+      </picture>
+      <p align="center"><sub><b>Monthly ranking</b> with game mode, version and country filters</sub></p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset=".github/assets/screenshot-server-dark.png">
+        <img alt="Server page with live status, MOTD and stats" src=".github/assets/screenshot-server-light.png">
+      </picture>
+      <p align="center"><sub><b>Server page</b> with live status, MOTD, uptime and top voters</sub></p>
+    </td>
+  </tr>
+</table>
+
+<sub>Screenshots use demo data.</sub>
 
 ## Features
 
-- **Server listings** with monthly vote ranking, featured servers, search and filters
-  (game mode tags, version, country, online only) and pagination
-- **Live status** via the Java Edition Server List Ping: online state, players, version, MOTD
+**For players**
+
+- 🔎 **Server listings** with monthly vote ranking, featured servers, search and filters
+  (game mode, version, country, online only) and pagination
+- 🟢 **Live status** via the Java Edition Server List Ping: online state, players, version, MOTD
   (colors and formatting), favicon, latency, SRV record support
-- **Player history and uptime**: a background worker pings every server periodically and keeps
+- 📈 **Player history and uptime**: a background worker pings every server periodically and keeps
   30 days of history
-- **Voting**: once every 24 hours per server, protected by IP hash, Minecraft name and optional
+- 🗳️ **Voting** once every 24 hours per server, protected by IP hash, Minecraft name and optional
   Cloudflare Turnstile captcha, plus a top voter list
-- **Votifier v1 (RSA) and NuVotifier v2 (token)** vote delivery
-- **User accounts**: registration, login, password change, "my servers"
-- **Server submission and editing** with reachability check, tags, banner, website and Discord
-- **Reports** so visitors can flag broken or abusive listings
-- **Admin area**: stats, hide/feature/delete servers, manage users (roles, bans), handle reports
-- **Public JSON API** for server status and vote checks
-- SEO: metadata, Open Graph, `sitemap.xml`, `robots.txt`
-- Security: SSRF guard for outgoing connections, hashed IPs, rate limiting, bcrypt passwords,
+- 🌍 **German and English** UI, light and dark theme, game mode landing pages
+
+**For server owners**
+
+- ➕ **Server submission and editing** with reachability check, tags, banner, Markdown description,
+  website, Discord and Bedrock address
+- 🎁 **Votifier v1 (RSA) and NuVotifier v2 (token)** vote delivery with a built-in connection test
+- 🔌 **Public JSON API** for server status and vote checks
+
+**Accounts, moderation and security**
+
+- 👤 **User accounts**: registration with e-mail confirmation, password reset, TOTP two-factor
+  authentication with recovery codes, "my servers"
+- 🚩 **Reports** so visitors can flag broken or abusive listings
+- 🛠️ **Admin area**: stats, hide/feature/delete servers, manage users (roles, bans), handle reports
+- 🔒 **Security**: SSRF guard for outgoing connections, hashed IPs, rate limiting, bcrypt passwords,
   hashed session tokens
+- 🧭 **SEO**: metadata, hreflang, Open Graph images, structured data, `sitemap.xml`, `robots.txt`
 
 ## Tech stack
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · PostgreSQL · Drizzle ORM ·
-Zod · Vitest · Docker
+| Area | Tools |
+| --- | --- |
+| Framework | [Next.js 16](https://nextjs.org) (App Router, Server Actions) · React 19 · TypeScript |
+| Styling | Tailwind CSS v4 |
+| Data | PostgreSQL · [Drizzle ORM](https://orm.drizzle.team) · Zod |
+| Minecraft | Own Server List Ping, Votifier/NuVotifier and Mojang skin clients |
+| Quality | ESLint · Vitest · GitHub Actions |
+| Deployment | Docker Compose · [Dokploy](https://dokploy.com) |
 
 ## Quick start (Docker)
 
@@ -117,4 +193,4 @@ changes or build new works based on it, so it cannot serve as the base of your o
 Commercial use is not permitted either. If you would like to use it in a way the license does not
 allow, ask in an issue.
 
-Not affiliated with Mojang Studios or Microsoft.
+<sub>MCServerlist is not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.</sub>
